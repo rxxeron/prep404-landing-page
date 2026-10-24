@@ -1,0 +1,124 @@
+{
+  "project": "Prep404 2.5D Skeletal Phoenix Rig",
+  "version": "2.5.0",
+  "canvas": {
+    "width": 701,
+    "height": 1054,
+    "basePivot": { "x": 350, "y": 850 }
+  },
+  "layers": [
+    {
+      "id": "swirls",
+      "name": "Magical Aura Swirls",
+      "src": "rig_parts/layer_swirls.png",
+      "zIndex": 1,
+      "bounds": { "x": -400, "y": -50, "width": 1507, "height": 1157 },
+      "parallaxFactor": 0.03,
+      "blendMode": "screen",
+      "opacity": 0.85
+    },
+    {
+      "id": "books",
+      "name": "Books Pedestal",
+      "src": "rig_parts/layer_books.png",
+      "zIndex": 2,
+      "bounds": { "x": 0, "y": 802, "width": 692, "height": 252 },
+      "pivot": { "x": 346, "y": 240 },
+      "parallaxFactor": 0.015,
+      "squashWithBody": false
+    },
+    {
+      "id": "wing_left",
+      "name": "Left Wing (Viewer Left)",
+      "src": "rig_parts/layer_wing_left.png",
+      "zIndex": 3,
+      "bounds": { "x": 63, "y": 412, "width": 231, "height": 351 },
+      "pivot": { "x": 200, "y": 45 },
+      "parent": "body",
+      "restAngleDeg": 0,
+      "flapRangeDeg": [-25, 35]
+    },
+    {
+      "id": "wing_right",
+      "name": "Right Wing (Viewer Right)",
+      "src": "rig_parts/layer_wing_right.png",
+      "zIndex": 4,
+      "bounds": { "x": 448, "y": 408, "width": 253, "height": 355 },
+      "pivot": { "x": 30, "y": 45 },
+      "parent": "body",
+      "restAngleDeg": 0,
+      "flapRangeDeg": [-35, 25]
+    },
+    {
+      "id": "body",
+      "name": "Torso & Scholar Attire",
+      "src": "rig_parts/layer_body.png",
+      "zIndex": 5,
+      "bounds": { "x": 187, "y": 407, "width": 346, "height": 437 },
+      "pivot": { "x": 173, "y": 420 },
+      "breathing": {
+        "frequencyHz": 0.65,
+        "amplitudeScaleY": 0.032,
+        "amplitudeScaleX": 0.018
+      }
+    },
+    {
+      "id": "head",
+      "name": "Head & Face",
+      "src": "rig_parts/layer_head.png",
+      "zIndex": 6,
+      "bounds": { "x": 170, "y": 181, "width": 490, "height": 289 },
+      "pivot": { "x": 200, "y": 255 },
+      "parent": "body",
+      "rotation3D": {
+        "maxPitchDeg": 22,
+        "maxYawDeg": 38,
+        "maxRollDeg": 16,
+        "lerpFactor": 0.09
+      }
+    },
+    {
+      "id": "crest",
+      "name": "Fiery Flame Crest",
+      "src": "rig_parts/layer_crest.png",
+      "zIndex": 7,
+      "bounds": { "x": 213, "y": 0, "width": 397, "height": 231 },
+      "pivot": { "x": 145, "y": 220 },
+      "parent": "head",
+      "springPhysics": {
+        "stiffness": 0.18,
+        "damping": 0.82,
+        "inertiaMultiplier": 1.4
+      }
+    },
+    {
+      "id": "compass",
+      "name": "Pathfinder Floating Compass",
+      "src": "rig_parts/layer_compass.png",
+      "zIndex": 8,
+      "bounds": { "x": 520, "y": 300, "width": 260, "height": 260 },
+      "floating": {
+        "bobAmplitude": 18,
+        "bobFrequencyHz": 0.75,
+        "spinSpeed": 0.5
+      }
+    }
+  ],
+  "behaviors": {
+    "idle": {
+      "eyeBlinkIntervalRange": [2.6, 4.8],
+      "curiosityTiltChance": 0.012
+    },
+    "poke": {
+      "jumpHeightPixels": 65,
+      "squashStretchImpact": 0.88,
+      "wingsFlapCount": 2,
+      "chirpSfx": true
+    },
+    "pet": {
+      "purrVibration": 8,
+      "heartsBurstCount": 4,
+      "headTiltIntoHandDeg": -12
+    }
+  }
+}

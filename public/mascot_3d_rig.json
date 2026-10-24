@@ -1,0 +1,155 @@
+{
+  "character": {
+    "id": "pathfinder_phoenix_3d",
+    "name": "Pathfinder Phoenix",
+    "description": "Full 3D Procedural Rig for Prep404 Mascot with organic anatomy, lifelike secondary physics, and real-time reactive behaviors.",
+    "version": "3.0.0"
+  },
+  "palette": {
+    "bodyFlame": "#FF6B1A",
+    "bodyFlameSecondary": "#FF8E2B",
+    "featherGold": "#FDB827",
+    "featherCrimson": "#EE3838",
+    "bellyCream": "#FFF3DE",
+    "scholarJacket": "#162133",
+    "jacketTrimCyan": "#00D2D3",
+    "jacketAccentGold": "#FFC048",
+    "beakAmber": "#FF9F1A",
+    "beakShade": "#D97B00",
+    "eyeSclera": "#F7FAFC",
+    "eyeIrisOuter": "#00A8B5",
+    "eyeIrisInner": "#00F2FE",
+    "eyePupil": "#0B1017",
+    "eyeSpecular": "#FFFFFF",
+    "talons": "#E58E00",
+    "compassGold": "#FFB81C",
+    "compassGlow": "#00E5FF",
+    "stardustEmber": "#FFAA00"
+  },
+  "anatomy": {
+    "scale": 1.0,
+    "root": {
+      "name": "root_pivot",
+      "position": [0, -1.2, 0]
+    },
+    "body": {
+      "geometry": "ellipsoid",
+      "dimensions": [1.4, 1.8, 1.3],
+      "offset": [0, 1.4, 0],
+      "material": "flame_plumage_soft",
+      "squashStretch": true
+    },
+    "chestBelly": {
+      "geometry": "soft_dome",
+      "dimensions": [1.1, 1.4, 0.6],
+      "offset": [0, 1.25, 0.62],
+      "material": "cream_chest"
+    },
+    "scholarJacket": {
+      "geometry": "capelet_collar",
+      "dimensions": [1.5, 0.8, 1.4],
+      "offset": [0, 1.7, -0.05],
+      "material": "midnight_fabric",
+      "trimColor": "#00D2D3"
+    },
+    "head": {
+      "name": "head_joint",
+      "pivot": [0, 2.3, 0.15],
+      "dimensions": [1.25, 1.2, 1.25],
+      "tiltLimits": {
+        "pitch": [-35, 30],
+        "yaw": [-65, 65],
+        "roll": [-25, 25]
+      },
+      "crest": [
+        { "id": "crest_center", "length": 1.4, "curve": [-0.2, 0.5, -0.6], "scale": 1.0, "springWeight": 1.0 },
+        { "id": "crest_left", "length": 1.15, "curve": [-0.35, 0.35, -0.45], "scale": 0.82, "springWeight": 0.85 },
+        { "id": "crest_right", "length": 1.15, "curve": [0.35, 0.35, -0.45], "scale": 0.82, "springWeight": 0.85 }
+      ],
+      "beak": {
+        "upper": { "length": 0.75, "width": 0.55, "height": 0.42, "curvature": 0.32 },
+        "lower": { "length": 0.6, "width": 0.45, "height": 0.28, "hingeLimit": [0, 30] }
+      },
+      "eyes": {
+        "spacing": 0.72,
+        "forward": 0.52,
+        "elevation": 0.15,
+        "radius": 0.32,
+        "pupilScale": 0.5,
+        "animatedLids": true
+      }
+    },
+    "wings": {
+      "left": {
+        "shoulderJoint": [-0.85, 1.85, -0.05],
+        "featherCount": 5,
+        "spreadRangeDeg": [15, 80],
+        "flapRangeDeg": [-25, 45]
+      },
+      "right": {
+        "shoulderJoint": [0.85, 1.85, -0.05],
+        "featherCount": 5,
+        "spreadRangeDeg": [15, 80],
+        "flapRangeDeg": [-25, 45]
+      }
+    },
+    "tail": {
+      "pivot": [0, 0.9, -0.7],
+      "feathers": [
+        { "id": "tail_main", "length": 2.2, "width": 0.5, "segments": 4, "droop": 0.4 },
+        { "id": "tail_sub_left", "length": 1.7, "width": 0.38, "segments": 3, "droop": 0.35, "flareAngle": -22 },
+        { "id": "tail_sub_right", "length": 1.7, "width": 0.38, "segments": 3, "droop": 0.35, "flareAngle": 22 }
+      ]
+    },
+    "legs": {
+      "left": { "hip": [-0.4, 0.75, -0.05], "length": 0.85, "talonSpan": 0.4 },
+      "right": { "hip": [0.4, 0.75, -0.05], "length": 0.85, "talonSpan": 0.4 }
+    },
+    "pathfinderCompass": {
+      "floating": true,
+      "baseOffset": [1.4, 1.8, 0.4],
+      "bobAmplitude": 0.12,
+      "spinSpeed": 0.6,
+      "gimbalRings": 2,
+      "coreAuraRadius": 0.25
+    }
+  },
+  "physics": {
+    "springs": {
+      "crest": { "stiffness": 0.18, "damping": 0.82, "mass": 1.0 },
+      "tail": { "stiffness": 0.12, "damping": 0.86, "mass": 1.4 },
+      "wings": { "stiffness": 0.22, "damping": 0.80, "mass": 1.2 },
+      "torsoBreathing": { "frequency": 0.6, "amplitude": 0.035 }
+    },
+    "interactivity": {
+      "mouseLookSensitivity": 0.08,
+      "cursorReactionRadius": 3.5,
+      "petHitboxRadius": 1.4
+    }
+  },
+  "behaviors": {
+    "idle": {
+      "breathCycle": 3.2,
+      "blinkIntervalRange": [2.5, 4.5],
+      "curiousTiltChance": 0.015,
+      "flutterChance": 0.008
+    },
+    "hover": {
+      "headLeanForward": 0.18,
+      "pupilDilation": 1.15,
+      "tailPerk": 0.12
+    },
+    "poke": {
+      "jumpForce": 0.85,
+      "wingFlapCount": 2,
+      "squawkChirp": true,
+      "startleTiltDeg": -14
+    },
+    "pet": {
+      "eyeSmileSquint": 0.85,
+      "purrVibration": 18,
+      "heartParticleSpawn": 3,
+      "glowSurge": 1.5
+    }
+  }
+}
