@@ -9,12 +9,17 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-gray-800/80 bg-[#0B0F19]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 font-extrabold text-white text-lg shadow-lg shadow-blue-500/20">
-              404
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF2DF] overflow-hidden shadow-lg shadow-[#F28C28]/20 border border-[#F28C28]/20">
+              <img src="/prep404_square_logo_cream.png" alt="Prep404 Logo" className="h-full w-full object-contain" />
             </div>
-            <span className="text-xl font-extrabold tracking-tight text-white">
-              Prep<span className="text-blue-500">404</span>
-            </span>
+            <div>
+              <span className="text-xl font-extrabold tracking-tight text-white block">
+                Prep<span className="text-[#F28C28]">404</span>
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#F28C28] block -mt-1">
+                Failure Not Found
+              </span>
+            </div>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
@@ -430,12 +435,17 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
             <div>
               <Link href="/" className="flex items-center gap-3 mb-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 font-extrabold text-white text-base">
-                  404
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFF2DF] overflow-hidden border border-[#F28C28]/20">
+                  <img src="/prep404_square_logo_cream.png" alt="Prep404 Logo" className="h-full w-full object-contain" />
                 </div>
-                <span className="text-lg font-bold text-white">
-                  Prep<span className="text-blue-500">404</span>
-                </span>
+                <div>
+                  <span className="text-lg font-bold text-white block">
+                    Prep<span className="text-[#F28C28]">404</span>
+                  </span>
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-[#F28C28] block -mt-0.5">
+                    Failure Not Found
+                  </span>
+                </div>
               </Link>
               <p className="text-xs text-gray-400 leading-relaxed">
                 Next-Generation Competitive Examination & Gamified Socratic AI Learning Platform for Bangladeshi candidates.
